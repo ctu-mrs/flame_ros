@@ -68,8 +68,25 @@ rclcpp_components_register_node(
 )
 
 # Apply dependencies to the target
-ament_target_dependencies(FlameRos_Flame
-  ${DEPENDENCIES}
+target_link_libraries(FlameRos_Flame
+  rclcpp::rclcpp
+  rclcpp_components::component
+  image_transport::image_transport
+  tf2_ros::tf2_ros
+  ${sensor_msgs_TARGETS}
+  ${geometry_msgs_TARGETS}
+  cv_bridge::cv_bridge
+  mrs_lib::mrs_lib
+  ${nav_msgs_TARGETS}
+  ${pcl_msgs_TARGETS}
+  ${pcl_conversions_TARGETS}
+  ${pcl_conversions_LIBRARIES}
+  ${flame_ros_msgs_TARGETS}
+  Eigen3::Eigen
+)
+
+target_include_directories(FlameRos_Flame PUBLIC
+  ${pcl_conversions_INCLUDE_DIRS}
 )
 
 # Link OpenCV libraries
