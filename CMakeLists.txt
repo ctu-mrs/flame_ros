@@ -11,6 +11,10 @@ endif()
 find_package(ament_cmake REQUIRED)
 find_package(flame REQUIRED)
 find_package(Sophus REQUIRED)
+# Ubuntu 26.04's VTK links VTK::jsoncpp to JsonCpp::JsonCpp without defining it, load jsoncpp's
+# own CMake config (which defines JsonCpp::JsonCpp) before PCL pulls in VTK
+find_package(jsoncpp QUIET)
+
 find_package(PCL REQUIRED)
 
 set(DEPENDENCIES
@@ -36,8 +40,6 @@ set(LIBRARIES
 foreach(DEP IN LISTS DEPENDENCIES)
   find_package(${DEP} REQUIRED)
 endforeach()
-
-set(Sophus_INCLUDE_DIRS /opt/ros/jazzy/include)
 
 include_directories(
   include
@@ -94,7 +96,7 @@ target_link_libraries(FlameRos_Flame
   ${OpenCV_LIBRARIES}
   ${PCL_LIBRARIES}
   ${flame_LIBRARIES}
-  ${Sophus_LIBRARIES}
+  Sophus::Sophus
 )
 
 ## --------------------------------------------------------------
