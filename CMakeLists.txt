@@ -41,6 +41,15 @@ foreach(DEP IN LISTS DEPENDENCIES)
   find_package(${DEP} REQUIRED)
 endforeach()
 
+# Jazzy's pcl_conversions exports no target, only variables (Lyrical: pcl_conversions::pcl_conversions)
+if(NOT TARGET pcl_conversions::pcl_conversions)
+  add_library(pcl_conversions::pcl_conversions INTERFACE IMPORTED)
+  set_target_properties(pcl_conversions::pcl_conversions PROPERTIES
+    INTERFACE_INCLUDE_DIRECTORIES "${pcl_conversions_INCLUDE_DIRS}"
+    INTERFACE_LINK_LIBRARIES "${pcl_conversions_LIBRARIES}"
+  )
+endif()
+
 include_directories(
   include
   ${rclcpp_INCLUDE_DIRS}
@@ -81,14 +90,9 @@ target_link_libraries(FlameRos_Flame
   mrs_lib::mrs_lib
   ${nav_msgs_TARGETS}
   ${pcl_msgs_TARGETS}
-  ${pcl_conversions_TARGETS}
-  ${pcl_conversions_LIBRARIES}
+  pcl_conversions::pcl_conversions
   ${flame_ros_msgs_TARGETS}
   Eigen3::Eigen
-)
-
-target_include_directories(FlameRos_Flame PUBLIC
-  ${pcl_conversions_INCLUDE_DIRS}
 )
 
 # Link OpenCV libraries
